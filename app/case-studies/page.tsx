@@ -7,6 +7,8 @@ const cases = [
   {
     badge: "Email Integration",
     badgeColor: "bg-orange-500/20 text-orange-300 border border-orange-500/30",
+    accentLeft: "border-l-orange-500",
+    metricColor: "text-orange-300",
     title: "ConvertKit Integration & Email Infrastructure",
     subtitle: "The Bionic Perspective",
     challenge: {
@@ -38,7 +40,9 @@ const cases = [
   },
   {
     badge: "WordPress Development",
-    badgeColor: "bg-blue-500/20 text-blue-300 border border-blue-500/30",
+    badgeColor: "bg-amber-500/20 text-amber-300 border border-amber-500/30",
+    accentLeft: "border-l-amber-500",
+    metricColor: "text-amber-300",
     title: "Custom Post Type Framework for Scalable Content",
     subtitle: "WordPress Dynamic Publishing System",
     challenge: {
@@ -71,6 +75,8 @@ const cases = [
   {
     badge: "Workflow Automation",
     badgeColor: "bg-teal/20 text-teal border border-teal/30",
+    accentLeft: "border-l-teal",
+    metricColor: "text-teal",
     title: "n8n Automation for Real-Time Chatbot Data Export",
     subtitle: "GoHighLevel Transcript Pipeline",
     challenge: {
@@ -136,6 +142,7 @@ export default function CaseStudiesPage() {
             <div
               key={c.title}
               className={`reveal ${c.delay} glass glass-hover rounded-2xl overflow-hidden`}
+              style={{ borderLeftWidth: "3px", borderLeftColor: c.accentLeft?.includes("orange") ? "#f97316" : c.accentLeft?.includes("amber") ? "#f59e0b" : "#2FA4A9" }}
             >
               {/* Card top bar */}
               <div className="px-8 pt-8 pb-6 border-b border-white/5">
@@ -147,11 +154,11 @@ export default function CaseStudiesPage() {
                     <h2 className="text-white font-bold text-2xl leading-snug">{c.title}</h2>
                     <p className="text-gray-500 text-sm mt-1">{c.subtitle}</p>
                   </div>
-                  {/* Metrics row */}
+                  {/* Metrics row — large and prominent */}
                   <div className="flex gap-6 flex-wrap">
                     {c.metrics.map((m) => (
-                      <div key={m.label} className="text-center min-w-[60px]">
-                        <p className="text-white font-extrabold text-xl leading-none">{m.value}</p>
+                      <div key={m.label} className="text-center min-w-[70px]">
+                        <p className={`font-extrabold text-2xl leading-none ${c.metricColor}`}>{m.value}</p>
                         <p className="text-gray-500 text-xs mt-1">{m.label}</p>
                       </div>
                     ))}
@@ -194,7 +201,12 @@ export default function CaseStudiesPage() {
                     ))}
                   </ul>
                   <p className="text-xs text-gray-600 pt-4 border-t border-white/5">
-                    <span className="text-gray-500 font-medium">Stack:</span> {c.solution.stack}
+                    <span className="text-gray-500 font-medium">Stack:</span>{" "}
+                    <span className="inline-flex flex-wrap gap-1.5 mt-1">
+                      {c.solution.stack.split(" · ").map((s) => (
+                        <span key={s} className="text-[10px] text-gray-500 bg-white/5 border border-white/8 px-2 py-0.5 rounded-full">{s}</span>
+                      ))}
+                    </span>
                   </p>
                 </div>
               </div>
